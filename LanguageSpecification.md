@@ -89,7 +89,7 @@ ${foreach container item}
   ${item}
 ${end}
 ```
-In this example variable item is set to each element of the container and the body - i.e. the part between the `foreach` and the `end` expression - is expanded for each item in the container. The container can be anything that implements `java.lang.Iterable` or anything that implements `java.util.Map` or any array. If the container is a map we iterate over its entry set and the items will be of type `Map.Entry`. This means you can access its parts using `${item.key}` and `${item.value}`.
+In this example the variable `item` is set to each element of the `container` and the body (i.e. the part between the `foreach` and the `end` expression) is expanded for each item in the container. The container can be anything that implements `java.lang.Iterable` or anything that implements `java.util.Map` or any array. If the container is a map we iterate over its entry set and the items will be of type `Map.Entry`. This means you can access its parts using `${item.key}` and `${item.value}`.
 
 Loops can be nested and can also contain all kinds of other expressions. You are not able to specify a step or a start of end index.
 
