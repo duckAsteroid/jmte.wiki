@@ -117,7 +117,9 @@ ${foreach items item}
 ${end}
 ```
 ### Separators
-When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the `foreach` expression like this `${foreach container item , }${item}${end}`
+When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the `foreach` expression like this: 
+
+`${foreach container item , }${item}${end}`
 
 Suppose the container contains the items `item1` and `item2` then the formatted output looks like `item1, item2`.
 
