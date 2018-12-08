@@ -27,9 +27,9 @@ The language is really simple and can be learned in no time. It is all about hav
 * `}` for its end
 
 ### Replacing variables
-The simplest form of an expression is to expand an entry contained in the model to a string: ${name}
+The simplest form of an expression is to expand an entry contained in the model to a string: `${name}`
 
-If your model contains complex objects and you want to expand a certain property or field you can use the "." notation to navigate to it like e.g. ${object.name} .
+If your model contains complex objects and you want to expand a certain property or field you can use the `.` notation to navigate to it like e.g. `${object.name}` .
 
 ### Renderer information
 How a variable is eventually converted to a string is determined by renderers. There are renderers which are automatically called based on the type of the variable, but calling them is not part of the template langauage, but rather a matter of configuring them on the engine - which is described in the API section.
@@ -89,6 +89,7 @@ Current list of special variables
 * odd
 * even
 * index
+
 Special variables are suffixed by a _ followed by the name of the item variable. This means inside a foreach loop that has item as the item name there will be the variable first_item.
 
 Example:
@@ -102,20 +103,20 @@ ${foreach items item}
 ${end}
 ```
 ### Separators
-When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the foreach expression like this
+When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the foreach expression like this `${foreach container item , }${item}${end}`
 
-`${foreach container item , }${item}${end}`
-Suppose the container contains the items item1 and item2 then the formatted output looks like item1, item2.
+Suppose the container contains the items `item1` and `item2` then the formatted output looks like `item1, item2`.
 
 ## Escaping
 When you want to use the special character sequences literally you will have to escape them using a the backslash \. You can also escape the backslash by adding a second.
 
-In Java this would be
+In Java this would be:
 
 * `\\${`
 * `\\}`
 * `\\\\`
-and if you read your template from a file
+
+and if you read your template from a file:
 
 * `\${`
 * `\}`
