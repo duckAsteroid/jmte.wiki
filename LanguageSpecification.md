@@ -8,14 +8,14 @@ It is complete but minimal in a sense that you can express everything you need i
 It has no external dependencies (except when running in compilation mode), can be extended and configured in many ways and has barely 80k of code size. It runs in almost all environments including the Google App Engine.
 
 Minimal Template Engine is:
-* minimal - you can express everything you need in a template language including if and foreach, but nothing more
-* non-toy - this is for real stuff
-* extensible - you can either change the behavior by adding your own renderers, processors, and error handlers
-* configurable - you do not like ${name}? Simply change it to {name} or <name> or whatever you like
-* flexible - feed in templates as String, Reader, File or InputStream - you can also use it as a stand alone tool and feed the model in a property file - or use it as a replacement for String.format passing in Object... as model
-* simple to learn - it takes less than 5 minutes to learn
-* no vendor lock-in - pass in Map<String, Object> as model
-* fast - no time consuming parsing - you can switch off escaping of special characters, making it even faster or even enable compiled mode making it as fast as hand written Java code
+* **minimal** - you can express everything you need in a template language including `if` and `foreach`, but nothing more
+* **non-toy** - this is for real stuff
+* **extensible** - you can either change the behaviour by adding your own renderers, processors, and error handlers
+* **configurable** - you do not like `${name}`? Simply change it to `{name}` or `<name>` or whatever you like
+* **flexible** - feed in templates as `String`, `Reader`, `File` or `InputStream` - you can also use it as a stand alone tool and feed the model in a property file - or use it as a replacement for `String.format` passing in `Object ...` as model
+* **simple to learn** - it takes less than 5 minutes to learn
+* **no vendor lock-in** - pass in `Map<String, Object>` as model
+* **fast** - no time consuming parsing - you can switch off escaping of special characters, making it even faster or even enable compiled mode making it as fast as hand written Java code
 
 ## The model
 `Map<String,Object>` - nothing more to say.
@@ -79,7 +79,7 @@ ${foreach container item}
   ${item}
 ${end}
 ```
-In this example variable item is set to each element of the container and the body - i.e. the part between the foreach- and the end-expression - is expanded for each item in the container. The container can be anything that implements java.lang.Iterable or anything that implements java.util.Map or any array. If the container is a map we iterate over its entry set and the items will be of type Map.Entry. This means you can access its parts using ${item.key} and ${item.value}.
+In this example variable item is set to each element of the container and the body - i.e. the part between the `foreach` and the `end` expression - is expanded for each item in the container. The container can be anything that implements `java.lang.Iterable` or anything that implements `java.util.Map` or any array. If the container is a map we iterate over its entry set and the items will be of type `Map.Entry`. This means you can access its parts using `${item.key}` and `${item.value}`.
 
 Loops can be nested and can also contain all kinds of other expressions. You are not able to specify a step or a start of end index.
 
