@@ -40,25 +40,25 @@ Here are some additional more low level measurements:
 
 Measured in nanoseconds (ns)
 
-http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,2500&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,2500&chd=t:1286,911,2416,1800,2027,766&chdlp=l&image.png
+![](http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,2500&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,2500&chd=t:1286,911,2416,1800,2027,766&chdlp=l&image.png)
 
 ### Reflection
 `${order.orderDate}`
 
 Measured in microseconds (µs)
 
-http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,10&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,10&chd=t:1.43,1.23,2.09,4.37,9.3,1.24&chdlp=l&image.png
+![](http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,10&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,10&chd=t:1.43,1.23,2.09,4.37,9.3,1.24&chdlp=l&image.png)
 
 ### If
 `${if order.orderDate}${order.orderDate}${else}NIX${end}`
 
 Measured in microseconds (µs)
 
-http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,15&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,15&chd=t:3.82,3.15,2.26,6.85,14.75,2.42&chdlp=l&image.png
+![](http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,15&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,15&chd=t:3.82,3.15,2.26,6.85,14.75,2.42&chdlp=l&image.png)
 
 ### Foreach
 `${foreach order.items item}${item}${end}`
 
 Measured in microseconds (µs)
 
-http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,10&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,10&chd=t:6.63,5.96,5.44,9.9,6.09,4.65&chdlp=l&image.png
+![](http://chart.apis.google.com/chart?chxl=1:|Velocity|Freemarker|ST3|ST4|JMTECompiled|JMTE&chxr=0,0,10&chxt=x,r&chbh=r&chs=450x200&cht=bhs&chco=4D89F9&chds=0,10&chd=t:6.63,5.96,5.44,9.9,6.09,4.65&chdlp=l&image.png)
