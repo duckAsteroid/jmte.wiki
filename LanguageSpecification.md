@@ -3,7 +3,7 @@
 ## Introduction
 The Java project Minimal Template Engine is meant to fill the gap between simple string formatting with basic Java classes like String.format and complex template solutions like Velocity or StringTemplate.
 
-It is complete but minimal in a sense that you can express everything you need in a template language including 'if' and 'foreach', but nothing else. Because of this it is small, easy to learn and clearly focused. It does not try to solve what Java can do better anyway.
+It is complete but minimal in a sense that you can express everything you need in a template language including `if` and `foreach`, but nothing else. Because of this it is small, easy to learn and clearly focused. It does not try to solve what Java can do better anyway.
 
 It has no external dependencies (except when running in compilation mode), can be extended and configured in many ways and has barely 80k of code size. It runs in almost all environments including the Google App Engine.
 
@@ -54,18 +54,28 @@ There are no other logical operators, i.e. you can not combine conditions using 
 
 The condition can be any object. It evaluates using these rules:
 
-* if the object is null or calling toString on the object returns the empty string or "false" the condition evaluates to false
-* if the object is a boolean, the condition evaluates to the value of that boolean
-* if the object is a map, a collection, an array or any iterable the condition evaluates to true if they contain any elements 
-* otherwise the condition evaluates to true
+* if the object is `null` or calling `toString` on the object returns the empty string or the string `"false"` the condition evaluates to `false`
+* if the object is a `boolean`, the condition evaluates to the value of that boolean
+* if the object is a `java.util.Map`, a `java.util.Collection`, an array or any `java.lang.Iterable` the condition evaluates to `true` if the object contains any elements 
+* otherwise the condition evaluates to `true`
 
 ### Conditional shortcuts
-For convenience reasons there are some shortcuts for the most commonly used conditional statements. The first shortcut works by supplying a default constant value which will be used in case the variable is undefined. You can specify such a default value in brackets. E.g.`${address(unknown)}`
-would be equivalent to `${if address}${address}${else}unknown${end}`
+For convenience reasons there are some shortcuts for the most commonly used conditional statements. The first shortcut works by supplying a default constant value which will be used in case the variable is undefined. You can specify such a default value in brackets. For example: 
 
-The second shortcut works by wrapping a value, but only if it is defined. You can wrap a value by adding a prefix and a suffix separated by commas. This means
-`${<h1>,address,</h1>}` is essentially the same as
+`${address(unknown)}`
+
+would be equivalent to 
+
+`${if address}${address}${else}unknown${end}`
+
+The second shortcut works by wrapping a value, but only if it is defined. You can wrap a value by adding a prefix and a suffix separated by commas. This means:
+
+`${<h1>,address,</h1>}` 
+
+is essentially the same as
+
 `${if address}<h1>${address}</h1>${end}`
+
 To avoid ambiguities, both prefix and suffix must be supplied or none at all, but they can also be the empty string.
 
 ## Loops 
@@ -94,7 +104,7 @@ Current list of special variables
 * even
 * index
 
-Special variables are suffixed by a _ followed by the name of the item variable. This means inside a foreach loop that has item as the item name there will be the variable first_item.
+Special variables are suffixed by a `_` (underscore) followed by the name of the item variable. This means inside a `foreach` loop that has item as the item name there will be the variable `first_item`.
 
 Example:
 ```
@@ -107,7 +117,7 @@ ${foreach items item}
 ${end}
 ```
 ### Separators
-When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the foreach expression like this `${foreach container item , }${item}${end}`
+When displaying a list of items you might want to have a separator between each item. This will not work using a normal body as there shall be no additional separator after the last item. You can either solve this using special variables - explained in the previous section - or more easily using a separator. Such a separator is added into the `foreach` expression like this `${foreach container item , }${item}${end}`
 
 Suppose the container contains the items `item1` and `item2` then the formatted output looks like `item1, item2`.
 
