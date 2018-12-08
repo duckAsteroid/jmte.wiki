@@ -67,8 +67,12 @@ The second shortcut works by wrapping a value, but only if it is defined. You ca
 `${<h1>,address,</h1>}` is essentially the same as
 `${if address}<h1>${address}</h1>${end}`
 To avoid ambiguities, both prefix and suffix must be supplied or none at all, but they can also be the empty string.
-Loops (expanding more than one item)
-If you want to expand all elements of a container you can use the foreach-expression.
+
+## Loops 
+
+(i.e. expanding more than one item)
+
+If you want to expand all elements of a container you can use the `foreach` expression.
 
 ```
 ${foreach container item}
